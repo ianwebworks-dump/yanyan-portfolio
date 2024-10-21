@@ -42,7 +42,7 @@ const AboutHeader = () => {
             HTML and CSS, which later led me to become a web developer.
           </p>
           <p>
-            'm currently training and studying mobile development using React
+            I'm currently training and studying mobile development using React
             Native and Expo. My goal is to build more applications for both web
             and mobile. I'm using Udemy to get certified as a React Native
             developer, which I hope will help me secure many side gigs and work
