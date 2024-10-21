@@ -36,21 +36,22 @@ const AboutHeader = () => {
             // </p> */}
           <p>
             Hi! I'm Christian Historillo from the Philippines. I love technology
-            in every form and learning new things everyday. My interest in web
-            development starts when I first discovered Friendster - my very
-            first social media platform. Because of friendster, I learn basic
-            HTML and CSS that leads me later on to become a Web developer.
+            in every form and learning new things every day. My interest in web
+            development started when I first discovered Friendster, my very
+            first social media platform. Because of Friendster, I learned basic
+            HTML and CSS, which later led me to become a web developer.
           </p>
           <p>
-            I'm currently training and studying Mobile Development using React
-            Native and Expo. My goal is to build more application both web and
-            mobile. I'm using Udemy to get certified as a React Native developer
-            and used this to get many side gigs or on my own projects.
+            'm currently training and studying mobile development using React
+            Native and Expo. My goal is to build more applications for both web
+            and mobile. I'm using Udemy to get certified as a React Native
+            developer, which I hope will help me secure many side gigs and work
+            on my own projects.
           </p>
           <p>
             As a software engineer, my learning doesn't stop here. My goal is to
-            keep myself updated in the latest tech and trend so I can build more
-            efficient and scalable applications.
+            keep myself updated on the latest tech and trends so I can build
+            more efficient and scalable applications.
           </p>
           <p>Here are some of few technology I've used with:</p>
           <div className="about-techstack i-col50 i-fl">
