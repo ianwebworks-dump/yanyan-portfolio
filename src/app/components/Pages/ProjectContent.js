@@ -199,7 +199,7 @@ const ProjectContent = () => {
               <div className="featured-projects-container">
                 <div className="featured-projects-description">
                   <span className="title">
-                    Faith Family Foundation Website{" "}
+                    Faith Family Foundation - Website{" "}
                   </span>
                   <p>
                     Building websites for corporate business is not new to me.
