@@ -470,7 +470,7 @@
           }
         }
         &-image {
-          width: 55%;
+          width: 50%;
           @include mobile-lg {
             margin-top: 1rem;
             width: 100%;
@@ -481,7 +481,8 @@
           }
         }
         &-description {
-          width: 45%;
+          width: 50%;
+          padding-right: 5%;
           @include mobile-lg {
             margin-top: 1rem;
             width: 100%;
@@ -512,6 +513,10 @@
             padding: 3px 10px 3px 10px;
             border-radius: 5px;
             line-height: 1.6;
+          }
+
+          @include mobile-lg {
+            margin-top: 2rem;
           }
         }
       }

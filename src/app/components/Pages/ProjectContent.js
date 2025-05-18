@@ -209,8 +209,18 @@ const ProjectContent = () => {
                     stories and articles are the core feature of this website so
                     I mostly highlighted the blog page.
                   </p>
+                </div>
+                <div className="featured-projects-image">
+                  <Image
+                    src={FFCWebsite}
+                    width={1000}
+                    height={1000}
+                    alt="Picture of the author"
+                  />
+                </div>
+                
 
-                  <div className="featured-projects-stack">
+                <div className="featured-projects-stack">
                     <div className="other-projects-item"> WordPress </div>
                     <div className="other-projects-item"> HTML </div>
                     <div className="other-projects-item"> CSS </div>
@@ -221,15 +231,6 @@ const ProjectContent = () => {
                       Marketing Plugin{" "}
                     </div>
                   </div>
-                </div>
-                <div className="featured-projects-image">
-                  <Image
-                    src={FFCWebsite}
-                    width={1000}
-                    height={1000}
-                    alt="Picture of the author"
-                  />
-                </div>
               </div>
             </a>
           </div>
