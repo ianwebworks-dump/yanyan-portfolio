@@ -5,11 +5,14 @@ import Projects from "../Icons/Projects";
 import Skills from "../Icons/Skills";
 
 const NavItem = (props) => {
+  console.log(props.active);
+  console.log(props.name);
   return (
     <a
       className={`nav-icon ${props.active === props.name ? "active" : null}`}
-      href={props.route}
-      aria-current="page"
+      href={props.type === "desktop" ? `#` : props.route}
+      aria-current="page" 
+      onClick={props.onClick}
     >
       <div>
         {props.icon === "Home" ? <Home /> : null}

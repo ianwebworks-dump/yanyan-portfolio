@@ -80,8 +80,31 @@
     justify-content: space-between;
     align-items: center;
     margin: auto;
+    padding-top: 25vh;
+      
+    @include tablet-lg {
+      padding-top: 0;
+    }
+    
     &-aboutpage {
       display: flex;
+      padding-top: 25vh;
+
+      @include tablet-lg {
+        padding-top: 0;
+      }
+
+      &.hide-mobile {
+        @include tablet-lg {
+          display: none;
+        }
+      }
+
+      &.projects-page {
+        padding-top: 20vh;  
+        margin-bottom: 15vh;
+      }
+
       @include mobile-lg {
         display: block;
         padding: 0 25px 55px 25px;

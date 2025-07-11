@@ -1,13 +1,35 @@
 @import "../main";
 
 .navigation {
+  &.desktop {
+    display: block;
+    @include tablet-lg {
+      display: none;
+    }
+  }
+
+  &.mobile {
+    display: none;
+    .nav {
+      margin-top: 0;
+    }
+    @include tablet-lg {
+      display: block;
+    }
+  }
+
   @include font-apercu-light;
   position: fixed;
-  top: 90%;
+  top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 100%;
+  z-index: 10;
+  background-color: $primary;
+
   @include mobile-lg {
+    top: auto;
+    z-index: 0;
     background-color: $primary;
     bottom: 0;
     padding: 1rem;
@@ -16,10 +38,12 @@
 }
 
 .nav {
+  background-color: transparent;
   color: $white-variant1;
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 60px;
 
   a {
     padding: 5px 1rem;
@@ -46,6 +70,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    height: 68px;
   }
 }
 

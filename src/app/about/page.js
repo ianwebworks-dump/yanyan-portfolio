@@ -17,7 +17,7 @@ const About = () => {
       <div className="i-col100 i-container-aboutpage">
         <AboutHeader />
         <AboutContent />
-        <Navigation activePage="About" />
+        <Navigation pageActive="About" type="mobile" />
         <SocialNavigation />
       </div>
     </div>

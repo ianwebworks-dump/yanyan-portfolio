@@ -1,6 +1,11 @@
 import "./styles/_main.scss";
 import "./styles/components/_navigation.scss";
 import "./styles/components/_pages.scss";
+import AboutHeader from "./components/Pages/AboutHeader";
+import AboutContent from "./components/Pages/AboutContent"; 
+import ExperienceContent from "./components/Pages/ExperienceContent";
+import ProjectSideNav from "./components/Pages/ProjectSideNav";
+import ProjectContent from "./components/Pages/ProjectContent";
 import Navigation from "./components/Navigation/Navigation";
 import SocialNavigation from "./components/Navigation/SocialNavigation";
 import React from "react";
@@ -8,13 +13,10 @@ import React from "react";
 export default function Home() {
   return (
     <React.Fragment>
+      <Navigation type="desktop" />
       <div className="main">
-        <div className="i-col100 i-container">
+        <div className="i-col100 i-container" id="landing-page">
           <div className="header">
-            {/** <div className="greetings">
-            {" "}
-            Mabuhay! <Philippines />
-          </div> */}
             <div className="content">
               <div className="greetings"> Hi, my name is </div>
               <div className="pangalan"> Christian Historillo.</div>
@@ -40,12 +42,25 @@ export default function Home() {
               </span>
             </div>
           </div>
+          
+          {/* About Page */}
+          <div className="i-col100 i-container-aboutpage hide-mobile" id="about-page">
+            <AboutHeader />
+            <AboutContent />
+          </div>
+        
+          {/* Experience Page */}
+          <div className="i-col100 i-container-aboutpage hide-mobile" id="experience-page">
+            <ExperienceContent />
+          </div>
 
-          {/* <div className="i-col50">TEST</div>
-       <div className="i-col50">TEST</div>
-         <div className="i-col50">TEST</div>
-         <div className="i-col50">TEST</div> */}
-          <Navigation activePage="Home" />
+          {/* Projects Page */}
+          <div className="i-col100 i-container-aboutpage projects-page hide-mobile" id="projects-page">
+            <ProjectSideNav />
+            <ProjectContent />
+          </div>
+
+          <Navigation type="mobile" />
           <SocialNavigation />
         </div>
       </div>

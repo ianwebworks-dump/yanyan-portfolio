@@ -1,49 +1,77 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import NavItem from "./NavItem";
 
-import { useEffect } from "react";
 const Navigation = (props) => {
-  useEffect(() => {
-    function update(e) {
-      var x = e.clientX;
-      var y = e.clientY;
+  const [activePage, setActivePage] = useState(props.pageActive || "Home");
 
-      document.documentElement.style.setProperty("--cursorX", x + "px");
-      document.documentElement.style.setProperty("--cursorY", y + "px");
-    }
-    document.addEventListener("mousemove", update);
-    document.addEventListener("touchmove", update);
+  // Cursor effect
+  useEffect(() => {
+    const updateCursor = (e) => {
+      const x = e.clientX || (e.touches && e.touches[0]?.clientX);
+      const y = e.clientY || (e.touches && e.touches[0]?.clientY);
+
+      if (x && y) {
+        document.documentElement.style.setProperty("--cursorX", `${x}px`);
+        document.documentElement.style.setProperty("--cursorY", `${y}px`);
+      }
+    };
+
+    document.addEventListener("mousemove", updateCursor);
+    document.addEventListener("touchmove", updateCursor);
+
+    return () => {
+      document.removeEventListener("mousemove", updateCursor);
+      document.removeEventListener("touchmove", updateCursor);
+    };
   }, []);
 
+  // Scroll + set active page handlers
+  const handleNavigation = (e, targetId, pageName) => {
+    e.preventDefault();
+    const target = document.querySelector(`#${targetId}`);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+      setActivePage(pageName);
+    }
+  };
+
   return (
-    <div className="navigation">
+    <div className={`navigation ${props.type}`}>
       <div className="nav">
         <div className="nav-container">
           <NavItem
             name="Home"
+            route={props.type === "desktop" ? "" : "/"}
+            type={props.type}
             icon="Home"
-            route="/"
-            active={props.activePage}
+            active={activePage}
+            onClick={props.type === "desktop" ? (e) => handleNavigation(e, "landing-page", "Home") : null}
           />
           <NavItem
             name="About"
-            route="/about"
+            route={props.type === "desktop" ? "" : "/about"}    
+            type={props.type}
             icon="About"
-            active={props.activePage}
+            active={activePage}
+            onClick={props.type === "desktop" ? (e) => handleNavigation(e, "about-page", "About") : null}
           />
           <NavItem
             name="Experience"
-            route="/experience"
+            route={props.type === "desktop" ? "" : "/experience"}
+            type={props.type}
             icon="Experience"
-            active={props.activePage}
+            active={activePage}
+            onClick={props.type === "desktop" ? (e) => handleNavigation(e, "experience-page", "Experience") : null}
           />
           <NavItem
-            name="Projects"
-            route="/projects"
+            name="Projects" 
+            route={props.type === "desktop" ? "" : "/projects"}
+            type={props.type}
             icon="Projects"
-            active={props.activePage}
+            active={activePage}
+            onClick={props.type === "desktop" ? (e) => handleNavigation(e, "projects-page", "Projects") : null}
           />
         </div>
       </div>

@@ -13,7 +13,7 @@ const About = () => {
     <div className="main experience">
       <div className="i-col100 i-container-aboutpage">
         <ExperienceContent />
-        <Navigation activePage="Experience" />
+        <Navigation pageActive="Experience" type="mobile" />
         <SocialNavigation />
       </div>
     </div>

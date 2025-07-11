@@ -15,7 +15,7 @@ const Projects = () => {
       <div className="i-col100 i-container-aboutpage">
         <ProjectSideNav />
         <ProjectContent />
-        <Navigation activePage="Projects" />
+        <Navigation pageActive="Projects" type="mobile" />
         <SocialNavigation />
       </div>
     </div>
