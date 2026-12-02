@@ -27,16 +27,49 @@ const experience = [
   ["Bayview Technologies","Software Engineer · 2019–2020","International client websites, stakeholder requirements, QA and DevOps collaboration, and sprint ceremonies."],
   ["Alpax Software Solutions","Application Developer · 2017–2019","Payroll applications, client deployment and training, and mentoring junior developers."]
 ];
-function Tags({items}) {return <ul className="tags" aria-label="Technologies">{items.map(item=><li key={item}>{item}</li>)}</ul>}
-function Heading({number,title,description}) {return <div className="section-heading"><p className="eyebrow">{number}</p><h2>{title}</h2>{description && <p>{description}</p>}</div>}
-export function Hero(){return <section className="hero" aria-labelledby="hero-title">
-  <div><p className="eyebrow"><span className="signal"/> SOFTWARE ENGINEERING / AI SYSTEMS</p><h1 id="hero-title">Building software.<br/><span>Engineering intelligent systems.</span></h1><p className="intro">I&apos;m Christian Historillo, a full-stack software engineer with 8+ years of experience, now focused on AI integrations, agentic workflows and dependable automation.</p><div className="actions"><Link className="button primary" href="/projects">Explore my work ↗</Link><a className="button" href="mailto:ian.webworks@gmail.com">Get in touch</a></div></div>
-  <aside className="architecture" aria-label="Illustrative AI system architecture"><div className="terminal-head"><span>● ● ●</span><span>SYSTEM DESIGN / 01</span></div><p className="eyebrow">A SYSTEMS MINDSET</p><div className="node"><b>01</b><div>Application layer<small>Web · API · events</small></div></div><div className="connector"/><div className="node highlighted"><b>02</b><div>Intelligence layer<small>LLM · tools · orchestration</small></div></div><div className="connector"/><div className="node"><b>03</b><div>Execution layer<small>Services · data · integrations</small></div></div><p className="architecture-note">Design principle: validate inputs, observe execution, keep humans in control.</p></aside>
-  <div className="metrics"><div><strong>8+</strong><span>Years in software engineering</span></div><div><strong>Full-stack</strong><span>Frontend to backend</span></div><div><strong>AI systems</strong><span>Current engineering focus</span></div></div>
-</section>}
-export function Systems(){return <section id="systems" className="section"><Heading number="01 / SELECTED SYSTEMS" title="From integrations to intelligence." description="Practical automation work and the AI systems I am exploring next."/><div className="grid systems">{systems.map((p,i)=><article className="panel" key={p.title}><div className="card-top"><span>0{i+1}</span><span className="status">{p.status}</span></div><h3>{p.title}</h3><p>{p.description}</p><ol className="flow">{p.flow.map(step=><li key={step}>{step}</li>)}</ol><Tags items={p.stack}/></article>)}</div></section>}
-export function Skills(){return <section id="skills" className="section"><Heading number="02 / TOOLKIT" title="Technical expertise." description="A software engineering foundation with a growing AI systems toolkit."/><div className="grid skills">{capabilities.map(([title,description,stack])=><article className="panel" key={title}><h3>{title}</h3><p>{description}</p><Tags items={stack}/></article>)}</div></section>}
-export function Experience(){return <section id="experience" className="section"><Heading number="03 / CAREER" title="Engineering experience." description="Delivering software across product teams, client engagements and business domains."/><div className="timeline">{experience.map(([company,role,description])=><article key={company}><div><h3>{company}</h3><p className="role">{role}</p></div><p>{description}</p></article>)}</div></section>}
-export function Projects(){return <section id="projects" className="section"><Heading number="04 / SOFTWARE PORTFOLIO" title="Selected software projects." description="A foundation of real-world applications behind my transition into AI engineering."/><div className="grid projects">{projects.map(p=><article className="panel project" key={p.title}><div className="project-image"><Image src={"/assets/"+p.image} alt={p.title+" application screenshot"} fill sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw"/></div><div className="project-body"><h3>{p.title}</h3><p>{p.description}</p><Tags items={p.stack}/><a className="project-link" href={p.url}>Visit project ↗</a></div></article>)}</div></section>}
-export function About(){return <section id="about" className="section about"><div><Heading number="05 / ABOUT" title="Software first. AI next."/><p>I started building for the web and grew into full-stack engineering, working across frontend applications, backend services, databases and international teams. Today, I am extending that foundation into AI systems engineering.</p><p>My focus is on practical systems that connect models to existing software, automate repetitive processes and make AI capabilities useful beyond a chat interface.</p><a className="project-link" href="https://github.com/ianhistorillo">Explore my GitHub ↗</a></div><Image className="portrait" src="/assets/ian-about.jpg" alt="Christian Historillo" width={300} height={300}/></section>}
-export function Contact(){return <section id="contact" className="section contact"><p className="eyebrow">06 / CONNECT</p><h2>Let&apos;s build something useful.</h2><p>Open to conversations about software engineering, AI integrations and automation.</p><a className="button primary" href="mailto:ian.webworks@gmail.com">Start a conversation ↗</a></section>}
+function Tags({items}) {
+  return <ul className="tags" aria-label="Technologies">{items.map(item => <li key={item}>{item}</li>)}</ul>;
+}
+function Heading({number,title,description}) {
+  return <header className="section-heading"><p className="eyebrow">{number}</p><div><h2>{title}</h2>{description && <p>{description}</p>}</div></header>;
+}
+export function Hero() {
+  return <section className="hero" aria-labelledby="hero-title">
+    <div className="hero-index"><span>Independent portfolio / Philippines</span><span>Software &amp; AI systems</span></div>
+    <h1 id="hero-title"><span>Christian</span><span>Historillo<span className="name-period">.</span></span></h1>
+    <div className="hero-bottom">
+      <figure className="hero-portrait"><Image src="/assets/ian-about.jpg" alt="Christian Historillo" width={300} height={300} priority/><figcaption>Fig. 01 — The engineer behind the work</figcaption></figure>
+      <div className="hero-statement"><p className="hero-role">Building software.<br/><em>Engineering intelligent systems.</em></p><p className="intro">I&apos;m Christian Historillo, a full-stack software engineer with 8+ years of experience, now focused on AI integrations, agentic workflows and dependable automation.</p><div className="actions"><Link className="button primary" href="/projects">Explore my work <span aria-hidden="true">↗</span></Link><a className="button" href="mailto:ian.webworks@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></div></div>
+      <dl className="metrics"><div><dt>Experience</dt><dd>8+ years</dd></div><div><dt>Foundation</dt><dd>Full-stack</dd></div><div><dt>Current focus</dt><dd>AI systems</dd></div></dl>
+    </div>
+    <a className="scroll-cue" href="#systems"><span>↓</span> Selected work below</a>
+  </section>;
+}
+export function Systems() {
+  return <section id="systems" className="section"><Heading number="01 / SYSTEMS" title="From integrations to intelligence." description="Practical automation work and the AI systems I am exploring next."/>
+    <div className="systems">{systems.map((p,i)=><article className="system-entry" key={p.title}>
+      <div className="entry-index"><span>0{i+1}</span><span className="status">{p.status}</span></div>
+      <div className="system-copy"><h3>{p.title}</h3><p>{p.description}</p><Tags items={p.stack}/></div>
+      <details className="system-details" open={i===0}><summary>System workflow <span aria-hidden="true">+</span></summary><ol className="flow">{p.flow.map((step,j)=><li key={step}><span>{String(j+1).padStart(2,"0")}</span>{step}</li>)}</ol></details>
+    </article>)}</div>
+    <p className="field-note"><span>Design principle /</span> Validate inputs, observe execution, keep humans in control.</p>
+  </section>;
+}
+export function Skills() {
+  return <section id="skills" className="section"><Heading number="02 / TOOLKIT" title="Technical expertise." description="A software engineering foundation with a growing AI systems toolkit."/><div className="skills">{capabilities.map(([title,description,stack])=><article className="skill-entry" key={title}><h3>{title}</h3><p>{description}</p><Tags items={stack}/></article>)}</div></section>;
+}
+export function Experience() {
+  return <section id="experience" className="section"><Heading number="03 / CAREER" title="Engineering experience." description="Delivering software across product teams, client engagements and business domains."/><div className="timeline">{experience.map(([company,role,description],i)=><article key={company}><span className="entry-index">{String(i+1).padStart(2,"0")}</span><div><h3>{company}</h3><p className="role">{role}</p></div><p>{description}</p></article>)}</div></section>;
+}
+export function Projects() {
+  return <section id="projects" className="section"><Heading number="04 / ARCHIVE" title="Selected software projects." description="A foundation of real-world applications behind my transition into AI engineering."/><div className="projects">{projects.map((p,i)=><article className="project" key={p.title}>
+    <a className="project-image" href={p.url} aria-label={"Visit "+p.title}><Image src={"/assets/"+p.image} alt={p.title+" application screenshot"} fill sizes="(max-width: 760px) 100vw, (max-width: 1200px) 55vw, 650px"/><span className="image-index" aria-hidden="true">0{i+1} / WORK</span></a>
+    <div className="project-body"><p className="eyebrow">CASE / 0{i+1}</p><h3>{p.title}</h3><p>{p.description}</p><Tags items={p.stack}/><a className="project-link" href={p.url}>Visit project <span aria-hidden="true">↗</span></a></div>
+  </article>)}</div></section>;
+}
+export function About() {
+  return <section id="about" className="section about"><Heading number="05 / ABOUT" title="Software first. AI next."/><div className="about-body"><p>I started building for the web and grew into full-stack engineering, working across frontend applications, backend services, databases and international teams. Today, I am extending that foundation into AI systems engineering.</p><p>My focus is on practical systems that connect models to existing software, automate repetitive processes and make AI capabilities useful beyond a chat interface.</p><a className="project-link" href="https://github.com/ianhistorillo">Explore my GitHub <span aria-hidden="true">↗</span></a></div></section>;
+}
+export function Contact() {
+  return <section id="contact" className="section contact"><p className="eyebrow">06 / CONNECT</p><h2>Let&apos;s build<br/><em>something useful.</em></h2><p>Open to conversations about software engineering, AI integrations and automation.</p><a className="button primary" href="mailto:ian.webworks@gmail.com">Start a conversation <span aria-hidden="true">↗</span></a></section>;
+}

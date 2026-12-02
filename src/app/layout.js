@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
   return <html lang="en"><body>
     <a className="skip" href="#main">Skip to content</a>
     <header className="site-header"><div className="shell nav">
-      <Link className="brand" href="/">CH<span>.</span></Link>
+      <Link className="brand" href="/">CH<span> / </span>Index</Link>
       <nav aria-label="Main navigation"><Link href="/about">About</Link><Link href="/experience">Experience</Link><Link href="/projects">Projects</Link><Link href="/#skills">Expertise</Link></nav>
       <a className="nav-contact" href="mailto:ian.webworks@gmail.com">Contact ↗</a>
     </div></header>
