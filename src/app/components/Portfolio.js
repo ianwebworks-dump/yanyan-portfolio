@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ProjectPreview from "./ProjectPreview";
 
 const capabilities = [
   ["01 / AI & integrations", "LLM APIs, AI-assisted development, tool calling and MCP exploration", ["OpenAI", "Claude", "OpenRouter", "MCP"]],
@@ -13,12 +14,12 @@ const systems = [
   {title:"AI-assisted code review",status:"Exploration",description:"Exploring an agent-assisted pull request workflow that gathers repository context, identifies potential issues and leaves review decisions with a human engineer.",flow:["Pull request","Repository context","AI review","Human approval"],stack:["GitHub","Claude","MCP"]}
 ];
 const projects = [
+  {"title":"Leadfeeder","description":"B2B lead generation and website visitor intelligence platform. Contributed to the public-facing website through Gatsby and Contentful development, frontend improvements, deployment previews and quality checks.","url":"https://leadfeeder.com/","screenshotUrl":"https://www.leadfeeder.com/","stack":["Gatsby","React","Contentful","Netlify","Playwright"]},
+  {"title":"Trackbit App","description":"My habit-tracking SaaS project, designed to help people track their habits and build better routines over time.","url":"https://trackbitapp.com/","screenshotUrl":"https://trackbitapp.com/","stack":["Habit tracking","SaaS","Web application"]},
+  {"title":"Flexisource IT","description":"Corporate website for an Australian-focused IT outsourcing and software development company. My broader work with Flexisource IT includes full-stack development, client websites and cross-functional software delivery.","url":"https://flexisourceit.com.au/","screenshotUrl":"https://flexisourceit.com.au/","stack":["Corporate website","Web development","IT services"]},
   {title:"Interactive Property Plans",description:"Interactive property maps, listings and downloadable brochures for Australian real estate products.",image:"interactive-real-estate-project.png",url:"https://thereserve.insiteplans.com.au/for-sale/house-and-land",stack:["React","PHP","Leaflet","GCP"]},
   {title:"Sinag Tala POS",description:"Web-based point of sale for sales, inventory and customer management.",image:"Sinag-Tala-POS.png",url:"https://stellar-souffle-7498dc.netlify.app/login",stack:["React","TypeScript","Tailwind"]},
-  {title:"EzPayPlus",description:"A web-based payroll system developed as part of a core business product.",image:"ezpayzee-revised-project.png",url:"https://tejnat.com",stack:["PHP","JavaScript","HTML"]},
-  {title:"Expense Tracker",description:"A mobile expense tracking application exploring React Native and state management.",image:"expense-tracker-app.png",url:"https://expo.dev/accounts/ianhistorillo/projects/ExpenseTracker/builds/bb62da86-566c-4442-bdd1-1f4f477ecbba",stack:["React Native","Expo","Redux"]},
-  {title:"Earthmeter.io",description:"Responsive landing page built with a typed frontend stack.",image:"earthmeter-revised-project.png",url:"https://earthmeter.io/",stack:["React","Node.js","TypeScript"]},
-  {title:"Faith Family Foundation",description:"A content-focused website with stories, articles and a blog.",image:"ffcfoundation-project.png",url:"https://ffcfoundationph.com/",stack:["WordPress","Elementor","PHP"]}
+  {title:"Earthmeter.io",description:"Responsive landing page built with a typed frontend stack.",image:"earthmeter-revised-project.png",url:"https://earthmeter.io/",stack:["React","Node.js","TypeScript"]}
 ];
 const experience = [
   ["Dealfront / Leadfeeder","Web engineering","Gatsby and Contentful website development, deployment previews, quality checks and frontend maintenance."],
@@ -63,7 +64,7 @@ export function Experience() {
 }
 export function Projects() {
   return <section id="projects" className="section"><Heading number="04 / ARCHIVE" title="Selected software projects." description="A foundation of real-world applications behind my transition into AI engineering."/><div className="projects">{projects.map((p,i)=><article className="project" key={p.title}>
-    <a className="project-image" href={p.url} aria-label={"Visit "+p.title}><Image src={"/assets/"+p.image} alt={p.title+" application screenshot"} fill sizes="(max-width: 760px) 100vw, (max-width: 1200px) 55vw, 650px"/><span className="image-index" aria-hidden="true">0{i+1} / WORK</span></a>
+    <a className="project-image" href={p.url} aria-label={"Visit "+p.title}><ProjectPreview project={p}/><span className="image-index" aria-hidden="true">0{i+1} / WORK</span></a>
     <div className="project-body"><p className="eyebrow">CASE / 0{i+1}</p><h3>{p.title}</h3><p>{p.description}</p><Tags items={p.stack}/><a className="project-link" href={p.url}>Visit project <span aria-hidden="true">↗</span></a></div>
   </article>)}</div></section>;
 }
